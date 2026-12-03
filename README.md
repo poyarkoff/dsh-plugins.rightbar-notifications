@@ -6,8 +6,8 @@ turn finished while you were elsewhere. One click opens the Session.
 
 Approvals can be answered right in the panel (`Allow once` / `Reject`); the
 decision goes through DSH's own approval waterfall, exactly like the composer
-card. Pending requests also show as a bell with a count at the left Sidebar foot, so
-they are not hidden inside the right panel.
+card. Pending requests also show as a bell with a count in the conversation header and
+at the left Sidebar foot, so they are not hidden inside the right panel.
 
 When another Session starts waiting, the panel opens itself unless you are
 already looking at that Session or the window is focused.
@@ -24,8 +24,8 @@ needed.
 ## Use
 
 Open the right Sidebar from the conversation header and pick **Notifications**,
-click the bell at the left Sidebar foot, or wait for it to open on a pending
-request. Click a row to focus its Session; clicking a finished Session clears
+click the bell in the conversation header or at the left Sidebar foot, or wait
+for it to open on a pending request. Click a row to focus its Session; clicking a finished Session clears
 its unread mark.
 
 The panel header adjusts the row text size (`A−`/`A+`) and row padding

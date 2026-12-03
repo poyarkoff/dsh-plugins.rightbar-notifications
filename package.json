@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-rightbar-notifications",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Right-sidebar notifications for DeepSeek Harness: pending approvals and questions plus finished sessions, one click to open them.",
   "keywords": [
     "dsh",

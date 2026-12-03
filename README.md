@@ -50,7 +50,7 @@ Override the row in the profile's `cordis.patch.yml`:
 
 | File | Role |
 | --- | --- |
-| `lib/client.js` | Browser half: registers the `rightbar-notifications` tab type, the left-Sidebar bell, reads `ctx.uiSession.sessionStatus` and `ctx.sessions.list`, answers approvals through the pending interaction, opens a Session through `ctx.uiWorkspace.openSession`. |
+| `lib/client.js` | Browser half: registers the `rightbar-notifications` tab type and the left-Sidebar bell, reads Session state through the standard `useSessionStatus` / `useSessions` hooks, answers approvals through the pending interaction, opens a Session through `ctx.uiWorkspace.openSession`. |
 | `lib/index.js` | Host half: empty `apply` plus the volatile `Config` schema read by the browser. |
 | `cordis.patch.yml` | Bundle patch: inserts the `rightbar-notifications` row. |
 

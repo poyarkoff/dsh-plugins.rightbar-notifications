@@ -6,9 +6,8 @@ turn finished while you were elsewhere. One click opens the Session.
 
 Approvals can be answered right in the panel (`Allow once` / `Reject`); the
 decision goes through DSH's own approval waterfall, exactly like the composer
-card. Pending requests also appear as a bell at the left Sidebar foot and as a
-count on the collapsed Sidebar toggle, so they are not hidden inside the right
-panel.
+card. Pending requests also show as a bell with a count at the left Sidebar foot, so
+they are not hidden inside the right panel.
 
 When another Session starts waiting, the panel opens itself unless you are
 already looking at that Session or the window is focused.
@@ -51,7 +50,7 @@ Override the row in the profile's `cordis.patch.yml`:
 
 | File | Role |
 | --- | --- |
-| `lib/client.js` | Browser half: registers the `rightbar-notifications` tab type, the left-Sidebar bell and badge, reads `ctx.uiSession.sessionStatus` and `ctx.sessions.list`, answers approvals through the pending interaction, opens a Session through `ctx.uiWorkspace.openSession`. |
+| `lib/client.js` | Browser half: registers the `rightbar-notifications` tab type, the left-Sidebar bell, reads `ctx.uiSession.sessionStatus` and `ctx.sessions.list`, answers approvals through the pending interaction, opens a Session through `ctx.uiWorkspace.openSession`. |
 | `lib/index.js` | Host half: empty `apply` plus the volatile `Config` schema read by the browser. |
 | `cordis.patch.yml` | Bundle patch: inserts the `rightbar-notifications` row. |
 

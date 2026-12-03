@@ -1,0 +1,13 @@
+- insert:
+    - id: rightbar-notifications
+      name: dsh-plugin-rightbar-notifications
+      config:
+        # Open the right Sidebar when another Session starts waiting for you.
+        autoOpen: true
+        # Show Sessions whose turn finished while you were elsewhere.
+        showCompleted: true
+        # Keep the panel open when a Session is on screen.
+        pinOpen: false
+        # Row font size in pixels (10-20) and vertical padding in pixels (4-16).
+        fontSize: 14
+        rowPadding: 10

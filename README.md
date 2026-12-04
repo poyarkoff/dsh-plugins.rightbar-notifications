@@ -22,6 +22,12 @@ Plugin Manager: **Settings → Plugins → Add plugin** and paste
 `git+https://github.com/poyarkoff/dsh-plugins.rightbar-notifications.git`
 (or an absolute local path). Reload the page after install.
 
+CLI:
+
+```sh
+dsh plugin --profile <profile> add github:poyarkoff/dsh-plugins.rightbar-notifications
+```
+
 The bundle inserts the row `rightbar-notifications`; no other profile change is
 needed.
 

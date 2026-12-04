@@ -1,6 +1,7 @@
 # dsh-plugin-rightbar-notifications
 
 [![GitHub release](https://img.shields.io/github/v/release/poyarkoff/dsh-plugins.rightbar-notifications?style=flat-square)](https://github.com/poyarkoff/dsh-plugins.rightbar-notifications/releases/latest)
+[![npm](https://img.shields.io/npm/v/dsh-plugin-rightbar-notifications?style=flat-square)](https://www.npmjs.com/package/dsh-plugin-rightbar-notifications)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.5-4d6bfe.svg?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
@@ -22,7 +23,13 @@ Plugin Manager: **Settings → Plugins → Add plugin** and paste
 `git+https://github.com/poyarkoff/dsh-plugins.rightbar-notifications.git`
 (or an absolute local path). Reload the page after install.
 
-CLI:
+CLI (npm):
+
+```sh
+dsh plugin --profile <profile> add dsh-plugin-rightbar-notifications
+```
+
+CLI (Git source):
 
 ```sh
 dsh plugin --profile <profile> add github:poyarkoff/dsh-plugins.rightbar-notifications

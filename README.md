@@ -1,5 +1,9 @@
 # dsh-plugin-rightbar-notifications
 
+[![GitHub release](https://img.shields.io/github/v/release/poyarkoff/dsh-plugins.rightbar-notifications?style=flat-square)](https://github.com/poyarkoff/dsh-plugins.rightbar-notifications/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.5-4d6bfe.svg?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+
 Right-Sidebar notification panel for DeepSeek Harness. It lists Sessions that are
 waiting for you — approvals, questions and plan reviews — plus Sessions whose
 turn finished while you were elsewhere. One click opens the Session.

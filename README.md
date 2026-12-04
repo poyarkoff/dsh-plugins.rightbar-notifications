@@ -31,6 +31,11 @@ dsh plugin --profile <profile> add github:poyarkoff/dsh-plugins.rightbar-notific
 The bundle inserts the row `rightbar-notifications`; no other profile change is
 needed.
 
+## Languages
+
+The panel copy follows the DSH UI language: English, Russian, Chinese, Japanese,
+Spanish, French, German and Portuguese; other languages fall back to English.
+
 ## Use
 
 Open the right Sidebar from the conversation header and pick **Notifications**,

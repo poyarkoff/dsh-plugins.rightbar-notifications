@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#0d1017; --rail:#12161f; --chat:#0f131b; --panel:#141924;
+    --line:#242b38; --line-soft:#1c2230;
+    --t1:#e8ecf3; --t2:#a7b0c0; --t3:#78818f;
+    --accent:#4d6bfe; --accent-soft:rgba(77,107,254,.14);
+    --ok:#31c48d; --warn:#f0b429;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{background:var(--bg); color:var(--t1);
+    font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .app{display:flex; height:1000px; width:1600px; overflow:hidden}
+
+  .rail{width:250px; background:var(--rail); border-right:1px solid var(--line-soft); display:flex; flex-direction:column; flex:none}
+  .rail-head{display:flex; align-items:center; gap:8px; padding:14px 14px 10px}
+  .brand{font-size:12.5px; color:var(--t3); letter-spacing:.02em; flex:1}
+  .bell{position:relative; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; color:var(--t2); background:#1a2030; border:1px solid var(--line)}
+  .bell svg{width:15px; height:15px}
+  .badge{position:absolute; top:-5px; right:-5px; min-width:16px; height:16px; padding:0 4px; border-radius:9px;
+    background:var(--accent); color:#fff; font-size:10px; font-weight:600; display:grid; place-items:center; box-shadow:0 0 0 2px var(--rail)}
+  .rail-search{margin:2px 12px 10px; padding:6px 9px; font-size:12px; color:var(--t3); background:#0e121a; border:1px solid var(--line-soft); border-radius:7px}
+  .rail-label{padding:8px 14px 4px; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#5d6675}
+  .row{display:flex; align-items:center; gap:8px; margin:1px 8px; padding:7px 9px; border-radius:7px; font-size:12.5px; color:var(--t2)}
+  .row.active{background:#1a2131; color:var(--t1)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok); flex:none}
+  .dot.idle{background:#4a5262}
+  .row .meta{margin-left:auto; font-size:10.5px; color:#5d6675}
+
+  .chat{flex:1; min-width:0; background:var(--chat); display:flex; flex-direction:column; border-right:1px solid var(--line-soft)}
+  .chat-head{display:flex; align-items:center; gap:10px; padding:13px 20px; border-bottom:1px solid var(--line-soft)}
+  .chat-title{font-size:13.5px; color:var(--t1)}
+  .pill{font-size:11px; color:var(--t3); border:1px solid var(--line); padding:2px 7px; border-radius:20px}
+  .thread{padding:22px 28px; display:flex; flex-direction:column; gap:15px; flex:1}
+  .msg-user{align-self:flex-end; max-width:520px; background:#1b2333; border:1px solid #263048; padding:10px 13px; border-radius:12px 12px 4px 12px; font-size:13px; color:#dfe5ee}
+  .msg-ai{display:flex; gap:10px; align-items:flex-start}
+  .avatar{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#4d6bfe,#8a5cff); flex:none; margin-top:2px}
+  .ai-body{flex:1; max-width:640px}
+  .ai-name{font-size:11.5px; color:var(--t3); margin-bottom:5px}
+  .tool-card{background:#121826; border:1px solid #263048; border-left:3px solid var(--warn); border-radius:9px; padding:10px 12px; margin-top:8px}
+  .tool-top{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--t2)}
+  .tag{font-size:10.5px; padding:1px 6px; border-radius:5px; background:var(--accent-soft); color:#9db0ff}
+  .tool-cmd{margin-top:7px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#c3ccdb; background:#0b0f17; border:1px solid var(--line-soft); border-radius:6px; padding:7px 9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tool-actions{display:flex; gap:7px; margin-top:9px; align-items:center}
+  .btn{font-size:11.5px; padding:5px 11px; border-radius:6px; border:1px solid var(--line); color:var(--t2); background:#161d2b}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500}
+  .btn.ghost{background:transparent}
+  .stamp{margin-left:auto; font-size:10.5px; color:#525b6b}
+  .bullet{display:flex; gap:8px; margin-top:6px; font-size:12.5px; color:var(--t2)}
+  .bullet b{color:var(--t1); font-weight:500}
+  .composer{margin:0 28px 20px; border:1px solid var(--line); background:#101723; border-radius:11px; padding:11px 13px; color:#5d6675; font-size:12.5px; display:flex; align-items:center; gap:10px}
+
+  .right{width:392px; background:var(--panel); display:flex; flex-direction:column; flex:none}
+  .r-head{padding:13px 14px 9px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line-soft)}
+  .r-title{font-size:12.5px; color:var(--t1); font-weight:600}
+  .r-count{font-size:11px; color:#9db0ff; background:var(--accent-soft); border-radius:20px; padding:1px 7px}
+  .r-tools{margin-left:auto; display:flex; gap:5px; align-items:center}
+  .tb{font-size:10.5px; color:var(--t3); border:1px solid var(--line); border-radius:5px; padding:2px 5px; min-width:22px; text-align:center}
+  .r-body{padding:10px; display:flex; flex-direction:column; gap:8px; overflow:hidden}
+  .card{background:#10161f; border:1px solid var(--line-soft); border-left:3px solid var(--accent); border-radius:9px; padding:10px 11px}
+  .card.done{border-left-color:#3a4354}
+  .k{font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:#6f7a8c}
+  .card-title{font-size:12.5px; color:var(--t1); margin-top:5px}
+  .card-sub{font-size:11.5px; color:var(--t3); margin-top:3px}
+  .card-cmd{margin-top:7px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:#b9c3d3; background:#0a0e15; border:1px solid #1d2432; border-radius:6px; padding:6px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .card-actions{display:flex; gap:6px; margin-top:8px; align-items:center}
+  .card-actions .time{margin-left:auto; font-size:10.5px; color:#525b6b}
+  .r-foot{margin-top:auto; padding:10px 14px; border-top:1px solid var(--line-soft); font-size:10.5px; color:#4d5666; display:flex; gap:7px; align-items:center}
+  .plug{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="rail-head">
+      <div class="brand">dsh-plugins</div>
+      <div class="bell" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="badge">3</span>
+      </div>
+    </div>
+    <div class="rail-search">Search sessions</div>
+    <div class="rail-label">Today</div>
+    <div class="row active"><span class="dot"></span> refactor auth middleware<span class="meta">now</span></div>
+    <div class="row"><span class="dot idle"></span> weekly release notes<span class="meta">11:20</span></div>
+    <div class="rail-label">Yesterday</div>
+    <div class="row"><span class="dot idle"></span> smoke: sidebar slots<span class="meta">18:54</span></div>
+    <div class="row"><span class="dot idle"></span> catalog check<span class="meta">10:00</span></div>
+    <div class="rail-label">This week</div>
+    <div class="row"><span class="dot idle"></span> locale dictionaries<span class="meta">Mon</span></div>
+    <div class="row"><span class="dot idle"></span> provider-label: config<span class="meta">Sun</span></div>
+  </aside>
+
+  <main class="chat">
+    <div class="chat-head">
+      <div class="chat-title">refactor auth middleware</div>
+      <span class="pill">dsh-plugins</span>
+    </div>
+    <div class="thread">
+      <div class="msg-user">Refactor the session token check and run the test suite. Don't touch the public API.</div>
+      <div class="msg-ai">
+        <div class="avatar"></div>
+        <div class="ai-body">
+          <div class="ai-name">DSH</div>
+          I'll split validation into a pure function, keep the exported signature, then run the suite.
+          <div class="tool-card">
+            <div class="tool-top"><span class="tag">Bash</span> waiting for approval</div>
+            <div class="tool-cmd">pnpm vitest run --reporter=dot test/auth</div>
+            <div class="tool-actions">
+              <button class="btn primary">Allow</button>
+              <button class="btn">Deny</button>
+              <button class="btn ghost">Details</button>
+              <span class="stamp">just now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-ai">
+        <div class="avatar"></div>
+        <div class="ai-body">
+          <div class="ai-name">DSH</div>
+          Refactor is in place, 42 tests pass. One thing needs your call before I continue:
+          <div class="tool-card" style="border-left-color:#4d6bfe">
+            <div class="tool-top"><span class="tag">Question</span> needs an answer</div>
+            <div class="card-title">Ship as 0.2.8 patch or fold into 0.3.0?</div>
+            <div class="tool-actions">
+              <button class="btn primary">0.2.8 patch</button>
+              <button class="btn">Fold into 0.3.0</button>
+              <span class="stamp">1 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-ai">
+        <div class="avatar"></div>
+        <div class="ai-body">
+          <div class="ai-name">DSH</div>
+          <div class="bullet"><span>✓</span><div><b>tests</b> — 42 passed, 0 failed</div></div>
+          <div class="bullet"><span>✓</span><div><b>types</b> — tsc clean</div></div>
+          <div class="bullet"><span>•</span><div><b>release</b> — blocked by your answer above</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="composer">Message DSH…</div>
+  </main>
+
+  <aside class="right">
+    <div class="r-head">
+      <div class="r-title">Notifications</div>
+      <span class="r-count">3</span>
+      <div class="r-tools"><span class="tb">A−</span><span class="tb">A+</span><span class="tb">▣</span></div>
+    </div>
+    <div class="r-body">
+      <div class="card">
+        <div class="k">Approval</div>
+        <div class="card-title">Bash needs a decision</div>
+        <div class="card-sub">refactor auth middleware</div>
+        <div class="card-cmd">pnpm vitest run --reporter=dot test/auth</div>
+        <div class="card-actions">
+          <button class="btn primary">Allow</button>
+          <button class="btn">Deny</button>
+          <span class="time">just now</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">Question</div>
+        <div class="card-title">Ship as 0.2.8 patch or fold into 0.3.0?</div>
+        <div class="card-sub">refactor auth middleware</div>
+        <div class="card-actions">
+          <button class="btn primary">0.2.8</button>
+          <button class="btn">Open</button>
+          <span class="time">1 min</span>
+        </div>
+      </div>
+      <div class="card done">
+        <div class="k">Finished</div>
+        <div class="card-title">weekly release notes</div>
+        <div class="card-sub">report ready · 12 repositories</div>
+        <div class="card-actions">
+          <button class="btn">Open</button>
+          <span class="time">14:03</span>
+        </div>
+      </div>
+    </div>
+    <div class="r-foot"><span class="plug"></span> dsh-plugin-rightbar-notifications</div>
+  </aside>
+</div>
+</body>
+</html>
